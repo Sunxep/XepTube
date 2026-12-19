@@ -10,7 +10,7 @@ XepTube 1.0.0 is the first release; the history below is inherited from MeeTube.
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
-| [**1.0.0**](#100) | — | First XepTube build |
+| [**XepTube 1.0.0**](#xeptube-100) | — | First XepTube build |
 | [**3.8.2** Boop](#382-boop) | 2026-12-19 | Loud and clear |
 | [**3.8.0** Mirror](#380-mirror) | 2026-12-16 | Your way |
 | [**3.7.8** HotCake](#378-hotcake) | 2026-12-10 | Smooth |
@@ -63,7 +63,7 @@ XepTube 1.0.0 is the first release; the history below is inherited from MeeTube.
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
 
-## 1.0.0
+## XepTube 1.0.0
 
 First XepTube build, forked from MeeTube 3.8.2 "Boop".
 
