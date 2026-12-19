@@ -68,8 +68,8 @@ XepTube 1.0.0 is the first release; the history below is inherited from MeeTube.
 First XepTube build, forked from MeeTube 3.8.2 "Boop".
 
 - ✨ New brand: **XepTube**, application ID `app.xep.tube`, a frosted-tile X launcher icon.
-- 🛠️ MeeTune is folded into XepTube as **XepTube Music**; the in-app updater is off until there
-  is a XepTube release channel. APK filenames use `XepTube_<version>_<abi>.apk`.
+- 🛠️ MeeTune is folded into XepTube as **XepTube Music**; the in-app updater stays off, so new
+  versions are fetched manually from GitHub Releases. APK filenames use `XepTube_<version>_<abi>.apk`.
 - 🛠️ Upstream GPLv3 and contributor credits are kept in `LICENSE`, `THIRD_PARTY_NOTICES.md`
   and the About page.
 

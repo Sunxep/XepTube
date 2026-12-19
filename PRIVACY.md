@@ -56,8 +56,8 @@ respective projects under their own privacy policies, not by XepTube.
 
 ## 5. Update checks
 
-XepTube has **no in-app updater** and no release channel yet; APKs are shared
-directly by the project. The app makes no update-check request to GitHub.
+XepTube has **no in-app updater**. APKs are published on GitHub Releases and must
+be downloaded manually; the app itself makes no update-check request to GitHub.
 
 ## 6. No profiling, no advertising, no monetization
 

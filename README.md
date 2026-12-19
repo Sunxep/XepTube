@@ -126,8 +126,9 @@ Save videos up to **4K** in any folder you pick, fast over several connections a
 
 ## Download
 
-XepTube is distributed as sideloaded APKs shared directly from the project chat — there is no
-public release channel or in-app updater yet. Android 7.0 (API 24) or later.
+Download a sideloaded APK from [GitHub Releases](https://github.com/Sunxep/XepTube/releases).
+There is no in-app updater yet — new versions must be downloaded manually. Android 7.0 (API 24)
+or later.
 
 | Your device | File |
 |:--|:--|
