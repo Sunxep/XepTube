@@ -328,7 +328,8 @@ public final class SettingsPages {
         }
         card.findViewById(R.id.about_avatar).setContentDescription(context.getString(R.string.mobile_about_made_by,
                 context.getString(R.string.mobile_about_dev_name)));
-        card.findViewById(R.id.about_coffee).setOnClickListener(v -> CoffeeSheet.show(context));
+        // XEPTUBE: no UPI / buy-me-a-coffee sheet anywhere in the app.
+        card.findViewById(R.id.about_coffee).setVisibility(android.view.View.GONE);
         card.findViewById(R.id.about_star).setOnClickListener(v -> AboutShareRows.star(context));
         card.findViewById(R.id.about_share).setOnClickListener(v -> AboutShareRows.share(context));
         card.findViewById(R.id.about_log).setOnClickListener(v -> com.newtube.mobile.ui.common.ReportForm.show(context));

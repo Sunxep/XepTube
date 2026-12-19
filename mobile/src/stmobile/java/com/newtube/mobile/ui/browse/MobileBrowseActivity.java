@@ -2961,8 +2961,8 @@ public class MobileBrowseActivity extends MobileActivity
             addYouSectionRows(explore, 4);
         }
 
-        // MEETUBE(you page): a small pill in the accent's gradient at the very bottom, straight to the
-        // support cards (About stays in Settings).
+        // XEPTUBE: a small credit pill in the accent's gradient at the very bottom. It is a
+        // label, not a button - it never opens a donation or payment sheet.
         float dp = getResources().getDisplayMetrics().density;
         int accent = com.newtube.mobile.ui.common.Accent.index(this);
         int from = com.newtube.mobile.ui.common.Accent.START[accent];
@@ -2977,18 +2977,10 @@ public class MobileBrowseActivity extends MobileActivity
         support.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11);
         support.setTextColor(ink);
         support.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        support.setBackground(new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(0x33FFFFFF), fill, null));
-        android.graphics.drawable.Drawable heart = getDrawable(R.drawable.ic_meetune_heart_filled).mutate();
-        heart.setTint(ink);
-        heart.setBounds(0, 0, Math.round(12 * dp), Math.round(12 * dp));
-        support.setCompoundDrawablesRelative(heart, null, null, null);
-        support.setCompoundDrawablePadding(Math.round(5 * dp));
+        support.setBackground(fill);
         support.setGravity(android.view.Gravity.CENTER);
-        support.setPadding(Math.round(11 * dp), Math.round(5 * dp), Math.round(13 * dp), Math.round(5 * dp));
+        support.setPadding(Math.round(13 * dp), Math.round(5 * dp), Math.round(13 * dp), Math.round(5 * dp));
         support.setElevation(2 * dp);
-        support.setStateListAnimator(android.animation.AnimatorInflater.loadStateListAnimator(this, R.animator.press_3d));
-        support.setOnClickListener(v -> com.newtube.mobile.ui.settings.CoffeeSheet.show(this));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         params.gravity = android.view.Gravity.CENTER_HORIZONTAL;
