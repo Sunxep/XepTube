@@ -149,6 +149,12 @@ public final class AppUpdates implements AppUpdateCheckerListener {
      * version to be offered: {@code adb shell setprop debug.arc.update_manifest http://10.0.2.2:8000/newtube.json}
      */
     private static String[] manifestUrls(Context context) {
+        // XEPTUBE(updater): no release channel yet. Never let even a debug override point this
+        // build at the upstream MeeTube manifest when the updater is disabled.
+        if (!BuildConfig.IN_APP_UPDATES) {
+            return new String[0];
+        }
+
         String override = BuildConfig.DEBUG ? MobileMainApplication.getDebugSystemProperty("debug.arc.update_manifest") : "";
 
         if (!override.isEmpty()) {

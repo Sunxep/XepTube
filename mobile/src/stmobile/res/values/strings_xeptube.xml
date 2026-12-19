@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- XEPTUBE: override the common module's upstream links. The upstream project and its
+         GPLv3 licence stay credited in LICENSE, NOTICE and the About credits. -->
+    <string name="about_source_code_url" translatable="false">https://github.com/Sunxep/XepTube</string>
+    <string name="about_license_url" translatable="false">https://github.com/Sunxep/XepTube/blob/main/LICENSE</string>
+</resources>

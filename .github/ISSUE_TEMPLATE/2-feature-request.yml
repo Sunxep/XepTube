@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something MeeTube should do
+description: Suggest something XepTube should do
 title: "[Feature]: "
 labels: [enhancement]
 
@@ -9,7 +9,7 @@ body:
     attributes:
       label: Which app?
       options:
-        - "MeeTube (phone or tablet)"
+        - "XepTube (phone or tablet)"
         - "MeeTube TV"
     validations:
       required: true
@@ -17,7 +17,7 @@ body:
   - type: textarea
     id: what
     attributes:
-      label: What would you like MeeTube to do?
+      label: What would you like XepTube to do?
       placeholder: "Add 'Not interested' to the menu on a video in Home"
     validations:
       required: true

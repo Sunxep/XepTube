@@ -86,7 +86,7 @@ public final class CarMediaService extends MediaLibraryService {
     private static final String LYRICS = "meetune.car.LYRICS";
     private static final String START_RADIO = "meetune.car.RADIO";
     private static final String CLOSE = "meetune.car.CLOSE";
-    /** Words a spoken request wraps around what to play ("play my liked songs on MeeTune"). */
+    /** Words a spoken request wraps around what to play ("play my liked songs on XepTube Music"). */
     private static final Set<String> FILLER = new HashSet<>(Arrays.asList(
             "play", "shuffle", "my", "some", "the", "on", "in", "from", "meetune", "mee", "tune", "please",
             "songs", "song", "music", "tracks", "playlist"));
@@ -308,7 +308,7 @@ public final class CarMediaService extends MediaLibraryService {
             style.putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true);
             style.putInt("android.media.browse.CONTENT_STYLE_BROWSABLE_HINT", 2); // grid
             style.putInt("android.media.browse.CONTENT_STYLE_PLAYABLE_HINT", 1); // list
-            return Futures.immediateFuture(LibraryResult.ofItem(folder(ROOT, "MeeTune"),
+            return Futures.immediateFuture(LibraryResult.ofItem(folder(ROOT, "XepTube Music"),
                     new LibraryParams.Builder().setExtras(style).build()));
         }
 

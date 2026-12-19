@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in MeeTube doesn't work
+description: Something in XepTube doesn't work
 title: "[Bug]: "
 labels: [bug]
 
@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a MeeTube bug. This tracker is for the MeeTube phone app and MeeTube TV.
+        Thanks for reporting a XepTube bug. This tracker is for the XepTube phone/tablet app.
         Bugs in SmartTube itself belong in [SmartTube's tracker](https://github.com/yuliskov/SmartTube/issues).
 
   - type: checkboxes
@@ -25,7 +25,7 @@ body:
     attributes:
       label: Which app?
       options:
-        - "MeeTube (phone or tablet)"
+        - "XepTube (phone or tablet)"
         - "MeeTube TV"
     validations:
       required: true
@@ -33,7 +33,7 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: MeeTube version
+      label: XepTube version
       description: Settings → About.
       placeholder: "1.10.2"
     validations:

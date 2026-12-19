@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Questions and answers
     url: https://github.com/yashoncode/meetube#readme
-    about: Sign-in, updates, safety and how MeeTube compares with other apps.
+    about: Sign-in, updates, safety and how XepTube compares with other apps.
   - name: Using SmartTube (not MeeTube TV)?
     url: https://github.com/yuliskov/SmartTube/issues
-    about: MeeTube and MeeTube TV are separate apps. Please report SmartTube bugs in SmartTube's tracker.
+    about: XepTube and MeeTube TV are separate apps. Please report SmartTube bugs in SmartTube's tracker.

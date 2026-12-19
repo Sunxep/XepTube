@@ -509,7 +509,7 @@ final class TvInstall {
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(30000);
         connection.setInstanceFollowRedirects(true);
-        connection.setRequestProperty("User-Agent", "MeeTube");
+        connection.setRequestProperty("User-Agent", "XepTube");
         return connection;
     }
 

@@ -1,9 +1,9 @@
 # Third-party notices & attributions
 
-MeeTube bundles or depends on third-party software and data. This file collects
+XepTube bundles or depends on third-party software and data. This file collects
 the required attributions and license notices.
 
-MeeTube is Copyright (C) 2026-present yashoncode, licensed under the GNU General
+XepTube is a fork of MeeTube. MeeTube is Copyright (C) 2026-present yashoncode, licensed under the GNU General
 Public License, version 3 (see [`LICENSE`](LICENSE)).
 
 Additional permission under GNU GPL version 3 section 7: if you modify this
@@ -14,15 +14,15 @@ permission to convey the resulting work.
 
 ## Community data services
 
-MeeTube can query the following community services. Their **data** is licensed
-separately from their code, and MeeTube uses it under those terms:
+XepTube can query the following community services. Their **data** is licensed
+separately from their code, and XepTube uses it under those terms:
 
 - **SponsorBlock** — sponsor-segment data © SponsorBlock and its contributors,
   licensed under **CC BY-NC-SA 4.0**
   (https://creativecommons.org/licenses/by-nc-sa/4.0/).
   API: https://sponsor.ajay.app · Project: https://github.com/ajayyy/SponsorBlock
-  MeeTube uses this data unmodified to skip segments; it does not redistribute
-  the database. MeeTube is a non-commercial, free, open-source project.
+  XepTube uses this data unmodified to skip segments; it does not redistribute
+  the database. XepTube is a non-commercial, free, open-source project.
 - **DeArrow** — title/thumbnail branding data © DeArrow and its contributors,
   licensed under **CC BY-NC-SA 4.0**.
   API: https://sponsor.ajay.app/api/branding · Project: https://dearrow.ajay.app
@@ -32,7 +32,7 @@ separately from their code, and MeeTube uses it under those terms:
   Used read-only, per the project's public API.
 - **Yandex voice translation**: the player's translate button asks Yandex's
   video translation service (api.browser.yandex.ru, the one Yandex Browser uses)
-  for a dubbed voice. It has no public API; MeeTube's client
+  for a dubbed voice. It has no public API; XepTube's client
   (`VoiceTranslator.java`) follows the protocol as documented by **vot.js**,
   © 2024 FOSWLY, **MIT** (https://github.com/FOSWLY/vot.js), and the **Voice Over
   Translation** extension, © 2021 sodapng, © 2022-present ilyhalight, **MIT**

@@ -48,7 +48,8 @@ abstract class CopyRenamedApks extends DefaultTask {
         builtArtifacts.elements.each { artifact ->
             def abi = artifact.filters.find { it.filterType.toString() == 'ABI' }?.identifier ?: 'universal'
             def version = (artifact.versionName ?: 'unknown').split(' ')[0] // without the code name
-            def outputFile = new File(outputDirectory, "MeeTube_${version}_${nameTag.get()}${abi}.apk")
+            // XEPTUBE(rebrand): APK files carry the XepTube name (was MeeTube_).
+            def outputFile = new File(outputDirectory, "XepTube_${version}_${nameTag.get()}${abi}.apk")
             Files.copy(new File(artifact.outputFile).toPath(), outputFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
         }
     }
@@ -169,9 +170,10 @@ android {
         def sourceDateEpoch = System.getenv('SOURCE_DATE_EPOCH')
         buildConfigField "long", "TIMESTAMP", (sourceDateEpoch ? (sourceDateEpoch as long) * 1000L : System.currentTimeMillis()) + "L"
         buildConfigField "boolean", "BENCHMARK", "false"
-        // NEWTUBE(fdroid): -Pfdroid turns the in-app updater off - F-Droid delivers the updates, and
-        // its inclusion policy forbids self-updates that aren't an explicit opt-in.
-        buildConfigField "boolean", "IN_APP_UPDATES", project.hasProperty('fdroid') ? "false" : "true"
+        // XEPTUBE(updater): there is no XepTube release manifest yet, so the in-app updater is off
+        // by default. Opt in deliberately with -PinAppUpdates (and only once a manifest exists).
+        // -Pfdroid always keeps it off (F-Droid forbids self-updates that aren't an opt-in).
+        buildConfigField "boolean", "IN_APP_UPDATES", (project.hasProperty('inAppUpdates') && !project.hasProperty('fdroid')) ? "true" : "false"
 
         // The content of Universal apk
         ndk {
@@ -314,11 +316,10 @@ android {
     // flavor so its source set (src/stmobile/) keeps applying without a directory move.
     productFlavors {
         stmobile {
-            // Brand-neutral, GitHub-verifiable applicationId (io.github.<user>.*) chosen so the
-            // package name never has to change if the app is ever renamed — "arc" ties to the
-            // arch-"n" launcher mark (Catalan for "arch"). This ID is permanent once released;
-            // do not couple it to the marketing name. See docs/gtm + the legal-risk memo.
-            applicationId "io.yash.meetube"
+            // XEPTUBE(rebrand, approved 2026-12-19): independent app.xep.tube identity.
+            // Permanent once released. Debug builds add the .debug suffix, so XepTube
+            // installs side by side with the real MeeTube.
+            applicationId "app.xep.tube"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
             // NewTube versions independently of upstream SmartTube (defaultConfig carries the
@@ -327,10 +328,12 @@ android {
             // 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100, 2.0.0 -> 20000.
             // MEETUBE: every release has a code name after its number (Settings > About, App info);
             // APK files and the update manifest use the number alone.
-            versionCode 30802
-            // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion=3.6.5.N: same versionCode,
+            // XEPTUBE(rebrand): versioning resets at 1.0.0 (2026-12-19); the encoding scheme
+            // above still applies (1.0.1 -> 10001, 1.1.0 -> 10100, 2.0.0 -> 20000).
+            versionCode 10000
+            // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion=X.Y.Z.N: same versionCode,
             // so a beta installs over the release and the next release updates it.
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "3.8.2 Boop"
+            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "1.0.0"
         }
     }
 }
