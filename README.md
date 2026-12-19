@@ -165,7 +165,7 @@ inherited developer notes are in [CLAUDE.md](CLAUDE.md).
 
 ## Credits
 
-Big thanks to [MeeTube](https://github.com/yashoncode/meetube) by [@yashoncode](https://github.com/yashoncode) — XepTube is a fork of it — and to [SmartTube](https://github.com/yuliskov/SmartTube) by [@yuliskov](https://github.com/yuliskov) and [NewTube](https://github.com/aleixrodriala/newtube) by [@aleixrodriala](https://github.com/aleixrodriala). Their open source work made XepTube possible.
+Big thanks to [SmartTube](https://github.com/yuliskov/SmartTube) by [@yuliskov](https://github.com/yuliskov) and [NewTube](https://github.com/aleixrodriala/newtube) by [@aleixrodriala](https://github.com/aleixrodriala). Their open source work made XepTube possible.
 
 Headphone correction uses the profiles from [AutoEq](https://github.com/jaakkopasanen/AutoEq) by [@jaakkopasanen](https://github.com/jaakkopasanen).
 
