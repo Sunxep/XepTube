@@ -245,45 +245,10 @@ public final class SettingsPages {
     }
 
     private static Page about(Context context) {
+        // XEPTUBE: About is just the credit and the project's GitHub repo - no updater, donor,
+        // reporter, contributor, licence or TV rows.
         List<SettingsRow> rows = new ArrayList<>();
-        rows.add(SettingsRow.header(context.getString(R.string.mobile_about_creator)));
         rows.add(SettingsRow.custom(context.getString(R.string.mobile_about_dev_name), SettingsPages::aboutCard));
-
-        if (AppUpdatePresenter.isInAppUpdatesDisabled()) {
-            // Store build (-Pfdroid): the version stays, the update row and switch go.
-            rows.add(icon(R.drawable.ic_mobile_update,
-                    SettingsRow.action(context.getString(R.string.mobile_settings_version), versionLine(context), page -> { })));
-        } else {
-            rows.add(icon(R.drawable.ic_mobile_update, SettingsRow.action(context.getString(R.string.check_for_updates),
-                    versionLine(context), page -> AppUpdatePresenter.instance(page.requireContext()).start(true))));
-            AppUpdateChecker checker = new AppUpdateChecker(context, null);
-            rows.add(icon(R.drawable.ic_about_notifications, SettingsRow.toggle(context.getString(R.string.check_updates_auto),
-                    context.getString(R.string.mobile_settings_update_notify_summary),
-                    checker::isUpdateCheckEnabled, on -> {
-                        checker.setUpdateCheckEnabled(on);
-                        // MEETUBE(update notify): the background check follows this switch
-                        com.newtube.mobile.update.UpdateNotifyWorker.schedule(context);
-                    })));
-            // MEETUBE(update pop-up): "Don't ask again" on the pop-up turns this off.
-            com.newtube.mobile.update.AppUpdates updates = com.newtube.mobile.update.AppUpdates.instance(context);
-            rows.add(icon(R.drawable.ic_about_campaign, SettingsRow.toggle(context.getString(R.string.mobile_settings_update_prompt),
-                    context.getString(R.string.mobile_settings_update_prompt_summary),
-                    () -> !updates.isPromptOff(), on -> updates.setPromptOff(!on))));
-        }
-
-        rows.add(SettingsRow.divider());
-        rows.add(SettingsRow.page(R.drawable.ic_about_groups, context.getString(R.string.mobile_about_reporters),
-                context.getString(R.string.mobile_about_reporters_summary), ABOUT_REPORTERS));
-        rows.add(SettingsRow.page(R.drawable.ic_about_handshake, context.getString(R.string.mobile_about_contributors),
-                context.getString(R.string.mobile_about_contributors_summary), ABOUT_CONTRIBUTORS));
-        rows.add(icon(R.drawable.ic_about_code, SettingsRow.action(context.getString(R.string.about_source_code),
-                context.getString(R.string.about_source_code_url).replace("https://", ""),
-                page -> Utils.openLinkExt(page.requireContext(), context.getString(R.string.about_source_code_url)))));
-        rows.add(icon(R.drawable.ic_about_gavel, SettingsRow.action(context.getString(R.string.about_license),
-                context.getString(R.string.about_license_name),
-                page -> Utils.openLinkExt(page.requireContext(), context.getString(R.string.about_license_url)))));
-        rows.add(SettingsRow.custom(context.getString(R.string.mobile_about_tv_title), SettingsPages::tvTeaser));
-
         return new Page(context.getString(R.string.about_app, context.getString(R.string.app_name)), rows);
     }
 
@@ -315,35 +280,24 @@ public final class SettingsPages {
     }
 
     /**
-     * MEETUBE(about): who makes MeeTube - the GitHub photo, name and handle (each opens the profile),
-     * the coffee pill, and Star, Share and Send log as glass buttons.
+     * XEPTUBE(about): a single glass card - "Made by SURAJ ☀️" and the XepTube GitHub repo.
+     * Every part of it is the same link; nothing here opens a payment, updater or report page.
      */
     private static android.view.View aboutCard(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {
         Context context = parent.getContext();
         android.view.View card = android.view.LayoutInflater.from(context)
                 .inflate(R.layout.item_mobile_about_header, parent, false);
-        android.view.View.OnClickListener profile = v -> Utils.openLinkExt(context, context.getString(R.string.mobile_about_dev_url));
+        android.view.View.OnClickListener repo = v -> Utils.openLinkExt(context, context.getString(R.string.mobile_about_dev_url));
         for (int id : new int[] {R.id.about_avatar, R.id.about_name, R.id.about_handle}) {
-            card.findViewById(id).setOnClickListener(profile);
+            card.findViewById(id).setOnClickListener(repo);
         }
         card.findViewById(R.id.about_avatar).setContentDescription(context.getString(R.string.mobile_about_made_by,
                 context.getString(R.string.mobile_about_dev_name)));
-        // XEPTUBE: no UPI / buy-me-a-coffee sheet anywhere in the app.
-        card.findViewById(R.id.about_coffee).setVisibility(android.view.View.GONE);
-        card.findViewById(R.id.about_star).setOnClickListener(v -> AboutShareRows.star(context));
-        card.findViewById(R.id.about_share).setOnClickListener(v -> AboutShareRows.share(context));
-        card.findViewById(R.id.about_log).setOnClickListener(v -> com.newtube.mobile.ui.common.ReportForm.show(context));
-        ((android.widget.TextView) card.findViewById(R.id.about_terminal)).setText(androidx.core.text.HtmlCompat.fromHtml(
-                context.getString(R.string.mobile_about_coffee_note), androidx.core.text.HtmlCompat.FROM_HTML_MODE_LEGACY));
-        // A view animation, not an animator: it only runs while the card is drawn.
-        android.view.animation.AlphaAnimation blink = new android.view.animation.AlphaAnimation(1f, 0f);
-        blink.setDuration(1060);
-        blink.setRepeatCount(android.view.animation.Animation.INFINITE);
-        blink.setInterpolator(t -> t < 0.5f ? 0f : 1f);
-        card.findViewById(R.id.about_cursor).startAnimation(blink);
-        TiltParallax.attach((android.view.ViewGroup) card, card.findViewById(R.id.about_avatar), card.findViewById(R.id.about_name),
-                card.findViewById(R.id.about_handle), card.findViewById(R.id.about_terminal_box),
-                card.findViewById(R.id.about_coffee), card.findViewById(R.id.about_buttons));
+        for (int id : new int[] {R.id.about_terminal_box, R.id.about_coffee, R.id.about_buttons}) {
+            card.findViewById(id).setVisibility(android.view.View.GONE);
+        }
+        TiltParallax.attach((android.view.ViewGroup) card, card.findViewById(R.id.about_avatar),
+                card.findViewById(R.id.about_name), card.findViewById(R.id.about_handle));
         return card;
     }
 }
